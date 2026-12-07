@@ -1,0 +1,4 @@
+import Site from './site';
+import columns from './columns.json';
+export const titles:Record<string,string>={home:'北九州・門司の結婚相談所',readme:'初めての方へ',feature:'選ばれる理由',plan:'プラン・料金',greeting:'相談所ご挨拶',flow:'ご成婚までの流れ',data:'会員データ',faq:'よくあるご質問',contact:'無料相談',privacy:'個人情報保護方針',column:'婚活コラム'};
+export function App({route}:{route:string}){if(route.startsWith('column/')){const c=columns.find(c=>c.slug===route.split('/')[1]);if(c)return <main className="section policy-text"><a className="text-link" href="/Lights-Wedding/column/">婚活コラム一覧に戻る</a><h1>{c.title}</h1>{c.paragraphs.map((p,i)=><p key={i}>{p}</p>)}<a className="button" href="/Lights-Wedding/contact/">無料相談はこちら</a></main>}if(route in titles)return <Site page={route}/>;return <main className="section"><h1>ページが見つかりません</h1><a href="/Lights-Wedding/">トップページへ</a></main>}
